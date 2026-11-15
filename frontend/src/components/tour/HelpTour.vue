@@ -31,12 +31,14 @@ const steps: Step[] = [
   {
     target: ".content-header__sidebar-toggle",
     title: "Right sidebar",
-    text: "The right sidebar stays hidden to save space. This button shows or hides it.",
+    text: "The right sidebar stays hidden to save space. This button opens it; it's only here while the sidebar is closed.",
+    // The button only exists while the sidebar is closed (e.g. coming Back from the next step).
+    enter: () => (rightSidebarOpen.value = false),
   },
   {
     target: "#sidebar-right",
     title: "Details panel",
-    text: "Summaries and recent activity. Close it with its arrow or the header button.",
+    text: "Summaries and recent activity. Close it with its arrow.",
     enter: () => (rightSidebarOpen.value = true),
   },
   {
