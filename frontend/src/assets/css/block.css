@@ -1,0 +1,39 @@
+/* Block slots (components/block): dotted containers that template where
+   blocks go inside each area. */
+
+/* Each glass panel numbers its own slots from 1. */
+.panel {
+  counter-reset: block;
+}
+
+.block-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--block-min), 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.block-slot {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-md);
+  border: 2px dotted rgba(var(--c-outline), 0.45);
+  border-radius: var(--radius-lg);
+  counter-increment: block;
+}
+
+/* "Block N" tag sitting on the top border, like a fieldset legend. */
+.block-slot::before {
+  content: "Block " counter(block);
+  position: absolute;
+  top: 0;
+  left: var(--space-sm);
+  transform: translateY(-50%);
+  padding: 0 var(--space-xs);
+  background-color: var(--color-surface-container-low);
+  color: var(--color-outline);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}

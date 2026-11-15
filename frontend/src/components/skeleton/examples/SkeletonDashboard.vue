@@ -1,6 +1,9 @@
 <script setup lang="ts">
-// Example: main canvas — KPI cards, a bar chart and a table. Tall enough to
-// scroll, so it also shows off the themed scrollbar.
+// Example: main canvas — KPI cards, a bar chart and a table, each in its own
+// block slot. Tall enough to scroll, so it also shows off the themed
+// scrollbar.
+import BlockGrid from "../../block/BlockGrid.vue";
+import BlockSlot from "../../block/BlockSlot.vue";
 import SkeletonBlock from "../SkeletonBlock.vue";
 
 const kpis = 4;
@@ -10,16 +13,18 @@ const rows = ["60%", "45%", "70%", "50%", "65%", "40%"];
 </script>
 
 <template>
-  <div class="skeleton-dashboard" aria-busy="true" aria-label="Loading dashboard">
-    <div class="skeleton-dashboard__kpis">
-      <div v-for="k in kpis" :key="k" class="skeleton-card skeleton-stack">
+  <!-- One full-width column; the KPI row is its own grid so it always
+       stretches to the width. -->
+  <BlockGrid min="100%" aria-busy="true" aria-label="Loading dashboard">
+    <BlockGrid min="10rem">
+      <BlockSlot v-for="k in kpis" :key="k" class="skeleton-stack">
         <SkeletonBlock width="50%" height="0.5rem" />
         <SkeletonBlock width="70%" height="1.5rem" />
         <SkeletonBlock shape="pill" width="3rem" height="1rem" />
-      </div>
-    </div>
+      </BlockSlot>
+    </BlockGrid>
 
-    <div class="skeleton-card skeleton-stack">
+    <BlockSlot class="skeleton-stack">
       <div class="skeleton-row skeleton-row--between">
         <SkeletonBlock width="8rem" height="0.75rem" />
         <SkeletonBlock shape="pill" width="5rem" height="1.25rem" />
@@ -27,9 +32,9 @@ const rows = ["60%", "45%", "70%", "50%", "65%", "40%"];
       <div class="skeleton-chart">
         <SkeletonBlock v-for="(h, i) in bars" :key="i" width="100%" :height="`${h}%`" />
       </div>
-    </div>
+    </BlockSlot>
 
-    <div class="skeleton-card skeleton-stack">
+    <BlockSlot class="skeleton-stack">
       <SkeletonBlock width="7rem" height="0.75rem" />
       <div v-for="(w, i) in rows" :key="i" class="skeleton-row skeleton-table__row">
         <SkeletonBlock shape="circle" width="1.75rem" />
@@ -39,6 +44,6 @@ const rows = ["60%", "45%", "70%", "50%", "65%", "40%"];
         </div>
         <SkeletonBlock shape="pill" width="3.5rem" height="1.25rem" />
       </div>
-    </div>
-  </div>
+    </BlockSlot>
+  </BlockGrid>
 </template>
