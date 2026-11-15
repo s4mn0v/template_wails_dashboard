@@ -8,5 +8,7 @@
 @import "./sidebar.css";
 @import "./content.css";
 @import "./button.css";
+@import "./block.css";
 @import "./skeleton.css";
 @import "./theme-switcher.css";
+@import "./tour.css";

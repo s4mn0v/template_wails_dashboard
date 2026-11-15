@@ -1,0 +1,134 @@
+/* Guided tour (components/tour/HelpTour.vue). */
+
+/* The "?" button: solid accent fill so it stands out from the glass pill
+   of the theme picker below it. */
+.help-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-surface-container-lowest);
+  box-shadow: 0 10px 15px -3px rgba(var(--c-shadow), calc(0.5 * var(--shadow-strength)));
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease;
+}
+
+.help-button:hover {
+  filter: brightness(1.1);
+}
+
+.help-button:active {
+  transform: scale(0.95);
+}
+
+.help-button:focus-visible {
+  outline: 2px solid rgba(var(--c-accent), 0.7);
+  outline-offset: 2px;
+}
+
+/* Full-screen layer: blocks the page while the tour runs. */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* The hole around the current target; its huge shadow dims everything else. */
+.tour__spot {
+  position: absolute;
+  border-radius: var(--radius-xl);
+  outline: 2px solid rgba(var(--c-accent), 0.8);
+  box-shadow: 0 0 0 9999px rgba(var(--c-shadow), 0.6);
+  pointer-events: none;
+  transition:
+    top 0.25s ease,
+    left 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+.tour__popover {
+  position: absolute;
+  width: min(18rem, calc(100vw - 1.5rem));
+  padding: var(--space-md);
+  background-color: rgba(var(--c-surface-container-low), 0.97);
+  transition:
+    top 0.25s ease,
+    left 0.25s ease;
+}
+
+.tour__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) 0 0;
+}
+
+.tour__count {
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.tour__title {
+  margin: var(--space-xs) 0;
+  color: var(--color-on-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.tour__text {
+  margin: 0 0 var(--space-md);
+  color: var(--color-on-surface-variant);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.tour__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.tour__btn {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid rgba(var(--c-outline-variant), 0.6);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+.tour__btn:hover {
+  color: var(--color-on-surface);
+}
+
+.tour__btn--primary {
+  border-color: transparent;
+  background-color: var(--color-accent);
+  color: var(--color-surface-container-lowest);
+}
+
+.tour__btn--primary:hover {
+  color: var(--color-surface-container-lowest);
+  filter: brightness(1.1);
+}
+
+.tour__btn:focus-visible {
+  outline: 2px solid rgba(var(--c-accent), 0.7);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spot,
+  .tour__popover,
+  .help-button {
+    transition: none;
+  }
+}

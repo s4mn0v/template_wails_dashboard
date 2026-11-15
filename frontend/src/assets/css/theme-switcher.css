@@ -1,7 +1,6 @@
-/* Floating theme picker (components/theme/ThemeSwitcher.vue), pinned to the
-   bottom-right corner, inset so it sits inside the right sidebar's corner
-   rather than on top of its border. */
-.theme-switcher {
+/* Floating buttons stack (App.vue): the tour "?" above the theme picker,
+   pinned to the bottom-right corner. */
+.floating-actions {
   position: fixed;
   right: calc(var(--margin-mobile) + var(--space-sm));
   bottom: calc(var(--margin-mobile) + var(--space-sm));
@@ -13,10 +12,15 @@
 }
 
 @media (min-width: 1024px) {
-  .theme-switcher {
+  .floating-actions {
     right: calc(var(--margin) + var(--space-md));
     bottom: calc(var(--margin) + var(--space-md));
   }
+}
+
+/* Floating theme picker (components/theme/ThemeSwitcher.vue). */
+.theme-switcher {
+  position: relative;
 }
 
 /* ----- Trigger: a round icon button that widens into a pill on
@@ -79,6 +83,10 @@
 
 /* ----- Menu ----- */
 .theme-switcher__menu {
+  /* Opens over the "?" button instead of pushing the stack up. */
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-sm));
   width: 15rem;
   padding: var(--space-xs);
   overflow: hidden; /* rounded corners clip the scrolling list */
