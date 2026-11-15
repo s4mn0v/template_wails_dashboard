@@ -125,6 +125,18 @@ export const themes: readonly Theme[] = [
       accent: "#2dd4bf", shadow: "#040a0b",
     },
   },
+  {
+    // Pure grayscale; emphasis comes from contrast alone (white on black).
+    id: "mono",
+    name: "Mono",
+    mode: "dark",
+    palette: {
+      lowest: "#000000", low: "#111111", surface: "#0a0a0a", container: "#171717",
+      high: "#202020", variant: "#2c2c2c", outline: "#8c8c8c", outlineVariant: "#3f3f3f",
+      onSurface: "#f5f5f5", onSurfaceVariant: "#b0b0b0", primary: "#ffffff",
+      accent: "#ffffff", shadow: "#000000",
+    },
+  },
 
   // ----- Light -----
   {
