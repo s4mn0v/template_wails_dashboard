@@ -1,25 +1,27 @@
 <script setup lang="ts">
-// Right floating sidebar (mirror of SidebarLeft — chevrons point the other
-// way, and the toggle sits on the left edge instead of the right).
-import { computed, ref } from "vue";
+// Right floating sidebar. Hidden by default; opened from the button in the
+// content header (see ContentHeader.vue). On wide windows it takes its place
+// in the row, on narrow ones it slides in over the canvas.
 import GlassPanel from "../common/GlassPanel.vue";
 import IconButton from "../common/IconButton.vue";
-import IconChevronLeft from "~icons/material-symbols/chevron-left";
 import IconChevronRight from "~icons/material-symbols/chevron-right";
-
-const collapsed = ref(false);
-const toggleIcon = computed(() => (collapsed.value ? IconChevronLeft : IconChevronRight));
+import { rightSidebarOpen } from "../layout/rightSidebar";
 </script>
 
 <template>
-  <GlassPanel tag="aside" class="sidebar sidebar--right" :class="{ 'is-collapsed': collapsed }">
+  <GlassPanel
+    id="sidebar-right"
+    tag="aside"
+    class="sidebar sidebar--right"
+    :class="{ 'is-hidden': !rightSidebarOpen }"
+    :inert="!rightSidebarOpen"
+  >
     <IconButton
       class="sidebar__toggle"
-      :icon="toggleIcon"
-      :label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-      :aria-expanded="!collapsed"
-      @click="collapsed = !collapsed"
+      :icon="IconChevronRight"
+      label="Hide sidebar"
+      @click="rightSidebarOpen = false"
     />
-    <slot v-if="!collapsed" />
+    <slot />
   </GlassPanel>
 </template>

@@ -4,11 +4,22 @@
 .content-header {
   flex-shrink: 0;
   width: 100%;
-  height: 3.5rem;
+  height: 4.5rem;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  padding: 0 var(--space-lg);
+  gap: var(--space-md);
+  padding: 0 var(--space-sm) 0 var(--space-lg);
+}
+
+/* Header actions moved into the canvas on narrow columns (MainContent.vue),
+   set apart from the canvas content by a divider. */
+.content-canvas__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(var(--c-outline-variant), 0.6);
 }
 
 .content-canvas {
@@ -16,6 +27,7 @@
   min-height: 0; /* so it scrolls instead of overflowing the column */
   width: 100%;
   box-sizing: border-box;
-  padding: var(--space-lg);
+  /* Extra bottom room so the floating buttons never cover the last block. */
+  padding: var(--space-lg) var(--space-lg) 6.5rem;
   overflow-y: auto;
 }
