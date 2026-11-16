@@ -1,17 +1,17 @@
 # Wails Dashboard Template
 
-Plantilla de escritorio con Wails v3 + Vue 3: layout responsive, 14 temas, guía interactiva y bloques de ejemplo.
-Trae preparadas las skills de Go para Claude Code, CodeGraph y Ponytail.
+Desktop template built with Wails v3 + Vue 3: responsive layout, 14 themes, guided tour and example blocks.
+Comes ready with Go skills for Claude Code, CodeGraph and Ponytail.
 
-Sigue los pasos en orden. Cada paso se hace una sola vez.
+Follow the steps in order. Each step is done only once.
 
 ---
 
-## Paso 1. Instala las herramientas
+## Step 1. Install the tools
 
-Versiones probadas (o más nuevas):
+Tested versions (or newer):
 
-| Herramienta | Versión | Cómo instalarla |
+| Tool | Version | How to install |
 |---|---|---|
 | Go | 1.26+ | https://go.dev/dl/ |
 | Node.js | 22 LTS+ | https://nodejs.org/ |
@@ -19,7 +19,7 @@ Versiones probadas (o más nuevas):
 | Claude Code | 2.1+ | `curl -fsSL https://claude.ai/install.sh \| bash` |
 | CodeGraph | 1.6+ | `npm install -g @colbymchenry/codegraph` |
 
-Comprueba que todo responde:
+Check that everything responds:
 
 ```sh
 go version
@@ -29,110 +29,110 @@ claude --version
 codegraph --version
 ```
 
-Si `wails3` no se encuentra, agrega Go a tu PATH: `export PATH="$PATH:$(go env GOPATH)/bin"`.
+If `wails3` is not found, add Go to your PATH: `export PATH="$PATH:$(go env GOPATH)/bin"`.
 
-En Linux, Wails también necesita GTK y WebKit. Ejecuta `wails3 doctor` y te dice qué falta.
+On Linux, Wails also needs GTK and WebKit. Run `wails3 doctor` and it tells you what is missing.
 
 ---
 
-## Paso 2. Descarga la plantilla con el nombre de tu proyecto
+## Step 2. Download the template with your project name
 
-Cambia `mi-app` por el nombre de tu proyecto:
+Replace `my-app` with your project name:
 
 ```sh
-git clone --depth 1 https://github.com/s4mn0v/template_wails_dashboard.git mi-app
-cd mi-app
+git clone --depth 1 https://github.com/s4mn0v/template_wails_dashboard.git my-app
+cd my-app
 rm -rf .git
 git init
 ```
 
 ---
 
-## Paso 3. Pon tu nombre, autor y versión
+## Step 3. Set your name, author and version
 
-1. Abre `build/config.yml` y cambia el bloque `info`:
+1. Open `build/config.yml` and edit the `info` block:
 
    ```yaml
    info:
-     companyName: "Tu Nombre"
-     productName: "Mi App"
-     productIdentifier: "com.tunombre.miapp"
-     description: "Lo que hace tu app"
-     copyright: "(c) 2026, Tu Nombre"
+     companyName: "Your Name"
+     productName: "My App"
+     productIdentifier: "com.yourname.myapp"
+     description: "What your app does"
+     copyright: "(c) 2026, Your Name"
      version: "1.0.0"
    ```
 
-2. Abre `main.go` y cambia esta línea (es la carpeta donde se guardan los ajustes):
+2. Open `main.go` and change this line (it is the folder where settings are saved):
 
    ```go
-   const appName = "mi-app"
+   const appName = "my-app"
    ```
 
-3. Regenera los iconos y metadatos de cada sistema operativo con esos datos:
+3. Regenerate the icons and metadata for each operating system with that data:
 
    ```sh
    wails3 task common:update:build-assets
    ```
 
-No cambies `module changeme` en `go.mod`: el frontend importa los bindings desde esa ruta.
+Do not change `module changeme` in `go.mod`: the frontend imports the bindings from that path.
 
 ---
 
-## Paso 4. Arranca la app
+## Step 4. Run the app
 
 ```sh
 cd frontend && npm install && cd ..
 wails3 dev
 ```
 
-Se abre la ventana y se recarga sola cuando guardas cambios.
+The window opens and reloads by itself when you save changes.
 
-Para crear el ejecutable final:
+To build the final executable:
 
 ```sh
 wails3 build
 ```
 
-Queda en la carpeta `bin/`.
+It ends up in the `bin/` folder.
 
 ---
 
-## Paso 5. Activa CodeGraph (el mapa del código para Claude)
+## Step 5. Enable CodeGraph (the code map for Claude)
 
-Dentro de la carpeta del proyecto:
+Inside the project folder:
 
 ```sh
 codegraph init
 claude mcp add codegraph -- codegraph serve --mcp
 ```
 
-- `codegraph init` crea el índice en `.codegraph/` (es local, no se sube a git).
-- `claude mcp add` conecta CodeGraph a Claude Code.
+- `codegraph init` creates the index in `.codegraph/` (it is local, not pushed to git).
+- `claude mcp add` connects CodeGraph to Claude Code.
 
 ---
 
-## Paso 6. Abre Claude Code y carga las skills
+## Step 6. Open Claude Code and load the skills
 
 ```sh
 claude
 ```
 
-Las skills de Go ya vienen en `.claude/skills/`, no tienes que instalar nada:
+The Go skills already come in `.claude/skills/`, you do not need to install anything:
 
 - `golang-design-patterns`
 - `golang-code-style`
 - `golang-security`
 - `golang-performance`
 
-Importante: se activan solo después de que Claude lea un archivo `.go`. Pídele primero:
+Important: they only activate after Claude reads a `.go` file. Ask it first:
 
 ```
-Lee main.go
+Read main.go
 ```
 
-Y después úsalas, por ejemplo: `/golang-design-patterns revisa themeservice.go`.
+Then use them, for example: `/golang-design-patterns review themeservice.go`.
 
-Para actualizarlas o agregar otras skills de la misma colección:
+To update them or add other skills from the same collection:
 
 ```sh
 npx skills add https://github.com/samber/cc-skills-golang --skill golang-testing
@@ -140,41 +140,41 @@ npx skills add https://github.com/samber/cc-skills-golang --skill golang-testing
 
 ---
 
-## Paso 7. Instala Ponytail
+## Step 7. Install Ponytail
 
-Ponytail hace que Claude escriba el cambio más pequeño que resuelve la tarea. Dentro de Claude Code escribe:
+Ponytail makes Claude write the smallest change that solves the task. Inside Claude Code type:
 
 ```
 /plugin marketplace add DietrichGebert/ponytail
 /plugin install ponytail@ponytail
 ```
 
-Reinicia Claude Code (`/exit` y `claude` de nuevo). Comandos útiles:
+Restart Claude Code (`/exit` and `claude` again). Useful commands:
 
-- `/ponytail full` nivel normal (por defecto)
-- `/ponytail-help` lista de comandos
-- `normal mode` para apagarlo
-
----
-
-## Comprobación final
-
-Pregúntale a Claude:
-
-```
-Tienes cargadas las skills y el codegraph?
-```
-
-Si responde que sí, está todo listo.
+- `/ponytail full` normal level (default)
+- `/ponytail-help` list of commands
+- `normal mode` to turn it off
 
 ---
 
-## Estructura
+## Final check
 
-- `main.go` arranque de la app y ventana
-- `themeservice.go` guarda el tema elegido
-- `frontend/src/components/` layout, sidebars, header, guía y bloques
-- `frontend/src/themes/` catálogo de temas
-- `build/` configuración e iconos por sistema operativo
+Ask Claude:
 
-Documentación de Wails: https://v3.wails.io/
+```
+Do you have the skills and codegraph loaded?
+```
+
+If it says yes, everything is ready.
+
+---
+
+## Structure
+
+- `main.go` app startup and window
+- `themeservice.go` saves the chosen theme
+- `frontend/src/components/` layout, sidebars, header, tour and blocks
+- `frontend/src/themes/` theme catalog
+- `build/` configuration and icons per operating system
+
+Wails documentation: https://v3.wails.io/
