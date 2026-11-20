@@ -194,6 +194,19 @@ export const themes: readonly Theme[] = [
       accent: "#1f9d63", shadow: "#3f6650",
     },
   },
+  {
+    // Retro archival workspace: cream paper, hairline borders and a muted
+    // green accent.
+    id: "mono-paper",
+    name: "Mono Paper",
+    mode: "light",
+    palette: {
+      lowest: "#e4ddcf", low: "#eee8dc", surface: "#ece6d9", container: "#e5dfd1",
+      high: "#dcd5c5", variant: "#d2cab8", outline: "#3a3833", outlineVariant: "#c6bdaa",
+      onSurface: "#1f1e1b", onSurfaceVariant: "#5b574e", primary: "#141412",
+      accent: "#5d7d4f", shadow: "#000000",
+    },
+  },
 ];
 
 const byId = new Map(themes.map((t) => [t.id, t]));
