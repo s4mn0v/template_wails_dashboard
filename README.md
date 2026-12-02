@@ -178,3 +178,12 @@ If it says yes, everything is ready.
 - `build/` configuration and icons per operating system
 
 Wails documentation: https://v3.wails.io/
+
+---
+
+## Skills
+For activate the skills, for specific context, add the following comment in the skills markdown file:
+```yaml
+paths:
+  - "**/*.go"
+```

@@ -1,0 +1,8 @@
+{
+  "enabledMcpjsonServers": [
+    "codegraph"
+  ],
+  "enabledPlugins": {
+    "orquestar@orquestar-marketplace": true
+  }
+}
