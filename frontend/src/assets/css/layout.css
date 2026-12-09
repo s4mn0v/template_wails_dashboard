@@ -1,5 +1,4 @@
-/* Root shell: left sidebar / main content / right sidebar, each stretched
-   to the full window height. */
+/* Root shell: main content stretched to the full window height. */
 .app-shell {
   height: 100dvh;
   width: 100%;

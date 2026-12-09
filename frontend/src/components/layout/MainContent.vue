@@ -8,7 +8,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import GlassPanel from "../common/GlassPanel.vue";
 import ContentHeader from "../header/ContentHeader.vue";
 
-// Measured on the column, not the window: opening a sidebar also shrinks it.
+// Measured on the column, not the window: a layout change also shrinks it.
 const COMPACT_BELOW_PX = 640;
 
 const root = ref<HTMLElement | null>(null);

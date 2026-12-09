@@ -7,7 +7,6 @@ import AppIcon from "../common/AppIcon.vue";
 import IconButton from "../common/IconButton.vue";
 import IconHelp from "~icons/material-symbols/question-mark-rounded";
 import IconClose from "~icons/material-symbols/close-rounded";
-import { rightSidebarOpen } from "../layout/rightSidebar";
 import { placePopover } from "./placement";
 
 interface Step {
@@ -19,27 +18,9 @@ interface Step {
 
 const steps: Step[] = [
   {
-    target: ".sidebar--left",
-    title: "Navigation",
-    text: "Your main sections live here. Collapse it to a thin rail with the arrow; it folds by itself on narrow windows.",
-  },
-  {
     target: ".content-header",
     title: "Header",
     text: "Page title on the left, search and quick actions on the right. When space runs short, the actions move to the top of the workspace, below a divider.",
-  },
-  {
-    target: ".content-header__sidebar-toggle",
-    title: "Right sidebar",
-    text: "The right sidebar stays hidden to save space. This button opens it; it's only here while the sidebar is closed.",
-    // The button only exists while the sidebar is closed (e.g. coming Back from the next step).
-    enter: () => (rightSidebarOpen.value = false),
-  },
-  {
-    target: "#sidebar-right",
-    title: "Details panel",
-    text: "Summaries and recent activity. Close it with its arrow.",
-    enter: () => (rightSidebarOpen.value = true),
   },
   {
     target: ".content-canvas",
@@ -113,8 +94,7 @@ function onKeydown(e: KeyboardEvent): void {
   e.preventDefault();
 }
 
-// Re-place when the window resizes or a layout transition (e.g. the right
-// sidebar sliding in) finishes moving the target.
+// Re-place when the window resizes or a layout transition finishes moving the target.
 function listen(on: boolean): void {
   if (on) {
     window.addEventListener("resize", place);

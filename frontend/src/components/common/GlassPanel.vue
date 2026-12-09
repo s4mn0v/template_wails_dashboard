@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Shared "floating glass" shell: the frosted, bordered surface used by both
-// sidebars, the content header and the central canvas. Layout/size/padding
+// the content header and the central canvas. Layout/size/padding
 // classes are passed in by the caller and merge onto the root element
 // automatically via Vue's attrs fallthrough — this component only owns the
 // visual surface (see assets/css/panel.css).

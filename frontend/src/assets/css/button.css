@@ -1,5 +1,5 @@
-/* Shared icon-only button look (currently just the sidebar collapse
-   toggles, but kept generic for anything else that needs an icon button). */
+/* Shared icon-only button look (kept generic for anything that needs an
+   icon button). */
 .icon-button {
   flex-shrink: 0;
   width: 2rem;

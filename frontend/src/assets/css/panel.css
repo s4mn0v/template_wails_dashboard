@@ -1,6 +1,6 @@
-/* Shared "floating glass" shell used by both sidebars, the content header
-   and the central canvas. Padding, width/height and layout are left to the
-   component using it (.sidebar, .content-header, .content-canvas, …) — this
+/* Shared "floating glass" shell used by the content header and the central
+   canvas. Padding, width/height and layout are left to the
+   component using it (.content-header, .content-canvas, …) — this
    class only owns the surface: border, fill, blur and shadow. */
 .panel {
   box-sizing: border-box;
