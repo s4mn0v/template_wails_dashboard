@@ -1,0 +1,76 @@
+/* Frameless window controls (components/layout/WindowControls.vue): hidden
+   above the top-right edge except a 6px strip; slides down on hover/focus. */
+.window-controls {
+  position: fixed;
+  top: 0;
+  right: calc(var(--margin-mobile) + var(--space-sm));
+  z-index: 110; /* above .floating-actions (100) */
+  display: flex;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: 1px solid rgba(var(--c-outline-variant), 0.3);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background-color: rgba(var(--c-surface-container-low), 0.96);
+  box-shadow: 0 10px 15px -3px rgba(var(--c-shadow), calc(0.5 * var(--shadow-strength)));
+  transform: translateY(calc(-100% + 6px));
+  transition: transform 0.2s ease;
+  --wails-draggable: no-drag; /* inherited by the buttons; only the handle drags */
+}
+
+.window-controls:hover,
+.window-controls:focus-within {
+  transform: translateY(0);
+}
+
+@media (min-width: 1024px) {
+  .window-controls {
+    right: calc(var(--margin) + var(--space-md));
+  }
+}
+
+.window-controls__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+  --wails-draggable: no-drag;
+}
+
+.window-controls__btn:hover,
+.window-controls__btn:focus-visible {
+  background-color: rgba(var(--c-surface-variant), 0.6);
+  color: var(--color-on-surface);
+}
+
+.window-controls__btn:focus-visible {
+  outline: 2px solid rgba(var(--c-accent), 0.7);
+  outline-offset: -2px;
+}
+
+.window-controls__handle {
+  cursor: grab;
+  --wails-draggable: drag;
+}
+
+.window-controls__btn--close:hover,
+.window-controls__btn--close:focus-visible {
+  background-color: var(--color-error, #e5484d);
+  color: var(--color-surface-container-lowest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-controls,
+  .window-controls__btn {
+    transition: none;
+  }
+}
