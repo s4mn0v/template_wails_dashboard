@@ -20,10 +20,8 @@ body {
   overflow: hidden; /* all scrolling happens inside .content-canvas */
 
   /* This is an app shell, not a document — nothing in the chrome is
-     text-selectable. Form controls opt back in below. No region declares
-     --wails-draggable: the window is moved only by its native title bar,
-     so clicks/double-clicks on empty space never drag, maximize or
-     minimize it. */
+     text-selectable. Form controls opt back in below. The window is frameless:
+     only the drag handle in WindowControls.vue declares --wails-draggable. */
   -webkit-user-select: none;
   user-select: none;
 
