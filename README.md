@@ -1,6 +1,7 @@
 # Wails Dashboard Template
 
 Desktop template built with Wails v3 + Vue 3: responsive layout, 14 themes, guided tour and example blocks.
+This is the sidebars-less version (header only). For the version with left and right sidebars, use the `main` branch.
 Comes ready with Go skills for Claude Code, CodeGraph and Ponytail.
 
 Follow the steps in order. Each step is done only once.
@@ -40,7 +41,7 @@ On Linux, Wails also needs GTK and WebKit. Run `wails3 doctor` and it tells you 
 Replace `my-app` with your project name:
 
 ```sh
-git clone --depth 1 https://github.com/s4mn0v/template_wails_dashboard.git my-app
+git clone --depth 1 --branch sidebars-less https://github.com/s4mn0v/template_wails_dashboard.git my-app
 cd my-app
 rm -rf .git
 git init
@@ -173,7 +174,7 @@ If it says yes, everything is ready.
 
 - `main.go` app startup and window
 - `themeservice.go` saves the chosen theme
-- `frontend/src/components/` layout, sidebars, header, tour and blocks
+- `frontend/src/components/` layout, header, tour and blocks
 - `frontend/src/themes/` theme catalog
 - `build/` configuration and icons per operating system
 
