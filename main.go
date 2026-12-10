@@ -60,7 +60,7 @@ func main() {
 		Width:            1000,
 		Height:           618,
 		BackgroundType:   application.BackgroundTypeTranslucent,
-		BackgroundColour: application.NewRGBA(6, 7, 15, 0),
+		BackgroundColour: application.NewRGBA(10, 10, 10, 0),
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,

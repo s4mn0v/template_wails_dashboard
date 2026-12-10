@@ -39,8 +39,8 @@ export function applyTheme(theme: Theme): void {
   }
   const translucent = Boolean(theme.translucent);
   root.style.setProperty("--backdrop-alpha", translucent ? "0.22" : "1");
-  root.style.setProperty("--panel-alpha", translucent ? "0.42" : "0.85");
-  root.style.setProperty("--panel-border-alpha", translucent ? "0.45" : "0.3");
+  // Keep sidebars and main content panels solid so only the window background is glass.
+  root.style.setProperty("--panel-alpha", translucent ? "1" : "0.85");
   // Light themes need much softer shadows to not look smudged.
   root.style.setProperty("--shadow-strength", theme.mode === "light" ? "0.35" : "1");
   root.style.colorScheme = theme.mode;
