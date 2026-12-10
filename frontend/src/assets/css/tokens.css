@@ -31,6 +31,11 @@
   --c-accent: 168, 199, 250;
   --c-shadow: 14, 14, 16;
 
+  /* Opacity tokens (overridden by translucent themes such as "Glass"). */
+  --backdrop-alpha: 1;
+  --panel-alpha: 0.85;
+  --panel-border-alpha: 0.3;
+
   /* Multiplier for shadow alphas (light themes use a much softer value). */
   --shadow-strength: 1;
   color-scheme: dark;

@@ -3,8 +3,9 @@
 // synchronous cache so the right palette is painted before the backend call
 // resolves.
 import { readonly, ref } from "vue";
+import { Window } from "@wailsio/runtime";
 import { ThemeService } from "../../bindings/changeme";
-import { applyTheme } from "./applyTheme";
+import { applyTheme, windowBackgroundFor } from "./applyTheme";
 import { findTheme, themes, type Theme } from "./catalog";
 import { circularReveal, type Point } from "./circularReveal";
 
@@ -28,8 +29,16 @@ function writeCache(id: string): void {
 
 const current = ref<Theme>(findTheme(readCache()));
 
+function syncWindowBackground(theme: Theme): void {
+  const { r, g, b, a } = windowBackgroundFor(theme);
+  void Window.SetBackgroundColour(r, g, b, a).catch(() => {
+    // Running outside the Wails runtime (e.g. plain browser vite dev).
+  });
+}
+
 function commit(theme: Theme): void {
   applyTheme(theme);
+  syncWindowBackground(theme);
   current.value = theme;
   writeCache(theme.id);
 }
@@ -40,6 +49,7 @@ function commit(theme: Theme): void {
  */
 export function initTheme(): void {
   applyTheme(current.value);
+  syncWindowBackground(current.value);
   ThemeService.Theme()
     .then((id) => {
       const saved = findTheme(id);

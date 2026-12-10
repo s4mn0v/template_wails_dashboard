@@ -19,9 +19,15 @@ const TOKEN_NAMES: Record<keyof Palette, string> = {
   shadow: "shadow",
 };
 
-function hexToTriplet(hex: string): string {
+export function hexToRgb(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.slice(1), 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+/** Native Wails RGBA background colour for a theme (alpha 0 when translucent). */
+export function windowBackgroundFor(theme: Theme): { r: number; g: number; b: number; a: number } {
+  const [r, g, b] = hexToRgb(theme.palette.lowest);
+  return { r, g, b, a: theme.translucent ? 0 : 255 };
 }
 
 export function applyTheme(theme: Theme): void {
@@ -29,8 +35,12 @@ export function applyTheme(theme: Theme): void {
   for (const key of Object.keys(TOKEN_NAMES) as (keyof Palette)[]) {
     const hex = theme.palette[key];
     root.style.setProperty(`--color-${TOKEN_NAMES[key]}`, hex);
-    root.style.setProperty(`--c-${TOKEN_NAMES[key]}`, hexToTriplet(hex));
+    root.style.setProperty(`--c-${TOKEN_NAMES[key]}`, hexToRgb(hex).join(", "));
   }
+  const translucent = Boolean(theme.translucent);
+  root.style.setProperty("--backdrop-alpha", translucent ? "0.22" : "1");
+  root.style.setProperty("--panel-alpha", translucent ? "0.42" : "0.85");
+  root.style.setProperty("--panel-border-alpha", translucent ? "0.45" : "0.3");
   // Light themes need much softer shadows to not look smudged.
   root.style.setProperty("--shadow-strength", theme.mode === "light" ? "0.35" : "1");
   root.style.colorScheme = theme.mode;
