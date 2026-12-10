@@ -57,15 +57,22 @@ func main() {
 		Title:     "Window 1",
 		Frameless: true,
 		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
+		Width:            1000,
+		Height:           618,
+		BackgroundType:   application.BackgroundTypeTranslucent,
+		BackgroundColour: application.NewRGBA(6, 7, 15, 0),
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,
 			TitleBar:                application.MacTitleBarHiddenInset,
 		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
-		URL:              "/",
+		Windows: application.WindowsWindow{
+			BackdropType: application.Acrylic,
+		},
+		Linux: application.LinuxWindow{
+			WindowIsTranslucent: true,
+		},
+		URL: "/",
 	})
 
 	// Run the application. This blocks until the application has been exited.

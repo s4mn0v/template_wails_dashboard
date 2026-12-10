@@ -5,8 +5,8 @@
 .panel {
   box-sizing: border-box;
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(var(--c-outline-variant), 0.3);
-  background-color: rgba(var(--c-surface-container-low), 0.85);
+  border: 1px solid rgba(var(--c-outline-variant), var(--panel-border-alpha));
+  background-color: rgba(var(--c-surface-container-low), var(--panel-alpha));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 25px 50px -12px rgba(var(--c-shadow), calc(0.8 * var(--shadow-strength)));
