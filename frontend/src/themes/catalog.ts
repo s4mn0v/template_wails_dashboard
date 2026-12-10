@@ -140,17 +140,17 @@ export const themes: readonly Theme[] = [
     },
   },
   {
-    // Translucent dark glass: lets Wails' native backdrop (Windows Acrylic /
-    // macOS vibrancy / Linux compositor) show through the window and panels.
+    // Translucent dark monochrome: native Wails backdrop shows through the
+    // window background while panels stay opaque neutral dark.
     id: "glass",
     name: "Glass",
     mode: "dark",
     translucent: true,
     palette: {
-      lowest: "#0b0f17", low: "#141923", surface: "#10151f", container: "#1a212e",
-      high: "#232c3d", variant: "#2e394d", outline: "#9aa7bd", outlineVariant: "#6c7b96",
-      onSurface: "#eef2f9", onSurfaceVariant: "#c4cedf", primary: "#ffffff",
-      accent: "#7dd3fc", shadow: "#04070d",
+      lowest: "#0a0a0a", low: "#141414", surface: "#101010", container: "#1c1c1c",
+      high: "#262626", variant: "#333333", outline: "#8e8e8e", outlineVariant: "#454545",
+      onSurface: "#f0f0f0", onSurfaceVariant: "#b3b3b3", primary: "#ffffff",
+      accent: "#e5e5e5", shadow: "#000000",
     },
   },
 
