@@ -1,19 +1,32 @@
 /* Floating buttons stack (App.vue): the tour "?" above the theme picker,
-   pinned to the bottom-right corner. */
+   pinned to the window's right edge (outside sidebars and content). The
+   invisible box parks the buttons half off-screen; hover/focus slides them
+   in, and they stay out while the theme menu is open or the tour runs. */
 .floating-actions {
   position: fixed;
-  right: calc(var(--margin-mobile) + var(--space-sm));
+  right: 0;
   bottom: calc(var(--margin-mobile) + var(--space-sm));
   z-index: 100;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-sm);
+  /* Padding widens the hover area and leaves a gap from the edge once shown. */
+  padding: var(--space-sm);
+  /* Padding + half the 2.25rem button → half of each button is hidden. */
+  transform: translateX(calc(var(--space-sm) + 1.125rem));
+  transition: transform 0.2s ease;
+}
+
+.floating-actions:hover,
+.floating-actions:focus-within,
+.floating-actions:has([aria-expanded="true"]),
+body:has(.tour) .floating-actions {
+  transform: none;
 }
 
 @media (min-width: 1024px) {
   .floating-actions {
-    right: calc(var(--margin) + var(--space-md));
     bottom: calc(var(--margin) + var(--space-md));
   }
 }
@@ -29,8 +42,8 @@
   display: inline-flex;
   align-items: center;
   height: 2.25rem;
-  /* (2.25rem - 2px border - 16px icon) / 2 → the icon sits dead center. */
-  padding: 0 calc((2.25rem - 2px - 16px) / 2);
+  /* (2.25rem - 2px border - 18px icon) / 2 → the icon sits dead center. */
+  padding: 0 calc((2.25rem - 2px - 18px) / 2);
   border-radius: var(--radius-full);
   color: var(--color-on-surface-variant);
   font-size: 0.8125rem;
@@ -203,6 +216,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .floating-actions,
   .theme-switcher__trigger,
   .theme-switcher__label,
   .theme-menu-enter-active,

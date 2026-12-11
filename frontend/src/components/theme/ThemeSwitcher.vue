@@ -157,7 +157,7 @@ onBeforeUnmount(() => document.removeEventListener("pointerdown", onDocumentPoin
       :aria-label="`Theme: ${current.name}`"
       @click="toggle"
     >
-      <AppIcon :icon="IconPalette" :size="16" />
+      <AppIcon :icon="IconPalette" :size="18" />
       <span class="theme-switcher__label" aria-hidden="true">{{ current.name }}</span>
     </button>
   </div>
